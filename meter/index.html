@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash Progress</title>
-<meta name="description" content="A progress bar that powers up in three levels. Each third it crosses flares up: LV.1, LV.2 with ground cracks and ribbons, LV.3 MAX with a full overdrive aura, a lightning storm and shockwaves.">
+<title>오라 클래시 UI · 진행 표시</title>
+<meta name="description" content="게이지가 세 단계로 충전됩니다. LV.2는 바닥 균열과 플라스마, LV.3은 오버드라이브와 충격파를 보여 줍니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="meter.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>Progress</h1>
-  <p class="sub">A progress bar that powers up in three levels. Each third it crosses flares up: LV.1, LV.2 with ground cracks and ribbons, LV.3 MAX with a full overdrive aura, a lightning storm and shockwaves. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/meter">Docs</a></p>
-  <div class="stage"><aura-meter value="0" label="Upload" demo status></aura-meter></div>
-  <p class="hint">Watch it charge, or press LV.1, LV.2, LV.3 or Replay.</p>
+  <h1>진행 표시</h1>
+  <p class="sub">게이지가 세 단계로 충전됩니다. LV.2는 바닥 균열과 플라스마, LV.3은 오버드라이브와 충격파를 보여 줍니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/meter">원작 문서(영문)</a></p>
+  <div class="stage"><aura-meter value="0" label="업로드" demo status></aura-meter></div>
+  <p class="hint">충전을 지켜보거나 LV.1, LV.2, LV.3 또는 다시 재생을 누르세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in meter.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-meter');
   const el = document.querySelector('aura-meter'), said = document.querySelector('.said');
-  for (const t of []) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of []) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
