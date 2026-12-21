@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash File dropzone</title>
-<meta name="description" content="A drop target that forges whatever you drop. Drag a file over it and pentagon glyphs light up around it in ink flames; drop it and five lasers lock on, an energy pillar fires, and the file comes back as a verified crystal.">
+<title>오라 클래시 UI · 파일 드롭존</title>
+<meta name="description" content="파일을 끌어 오면 오각 문양이 켜집니다. 놓으면 다섯 레이저와 에너지 기둥이 파일을 수정으로 연성합니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="dropzone.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>File dropzone</h1>
-  <p class="sub">A drop target that forges whatever you drop. Drag a file over it and pentagon glyphs light up around it in ink flames; drop it and five lasers lock on, an energy pillar fires, and the file comes back as a verified crystal. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/dropzone">Docs</a></p>
-  <div class="stage"><aura-dropzone label="Drop your build" accept=".zip" demo status></aura-dropzone></div>
-  <p class="hint">Drag the build-v2.zip card onto the zone, or drop a file from your desktop.</p>
+  <h1>파일 드롭존</h1>
+  <p class="sub">파일을 끌어 오면 오각 문양이 켜집니다. 놓으면 다섯 레이저와 에너지 기둥이 파일을 수정으로 연성합니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/dropzone">원작 문서(영문)</a></p>
+  <div class="stage"><aura-dropzone label="빌드 파일을 놓으세요" accept=".zip" demo status></aura-dropzone></div>
+  <p class="hint">build-v2.zip 카드를 끌어 놓거나 컴퓨터의 파일을 놓으세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in dropzone.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-dropzone');
   const el = document.querySelector('aura-dropzone'), said = document.querySelector('.said');
-  for (const t of ["aura-files"]) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of ["aura-files"]) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
