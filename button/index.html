@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash Button</title>
-<meta name="description" content="A button that hits like a finishing blow. Hold it and pressure rings close in and it crackles; let go and the frame goes black and white for two frames, a ki flare blows out behind it, debris cubes fly and ドゴォン! lands.">
+<title>오라 클래시 UI · 버튼</title>
+<meta name="description" content="길게 누르면 압력 고리와 불꽃이 모입니다. 손을 떼면 흑백 충격 화면, 기 폭발과 파편이 터집니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="button.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>Button</h1>
-  <p class="sub">A button that hits like a finishing blow. Hold it and pressure rings close in and it crackles; let go and the frame goes black and white for two frames, a ki flare blows out behind it, debris cubes fly and ドゴォン! lands. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/button">Docs</a></p>
-  <div class="stage"><aura-button label="Unleash" demo status></aura-button></div>
-  <p class="hint">Hold the button for a second, then let go.</p>
+  <h1>버튼</h1>
+  <p class="sub">길게 누르면 압력 고리와 불꽃이 모입니다. 손을 떼면 흑백 충격 화면, 기 폭발과 파편이 터집니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/button">원작 문서(영문)</a></p>
+  <div class="stage"><aura-button label="발동" demo status></aura-button></div>
+  <p class="hint">버튼을 1초쯤 누른 뒤 떼세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in button.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-button');
   const el = document.querySelector('aura-button'), said = document.querySelector('.said');
-  for (const t of ["click"]) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of ["click"]) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
