@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash Checkboxes</title>
-<meta name="description" content="A list of three checkboxes that fight back. The first check is a perfect parry, the second shatters a hexagonal guard into crystal shards, and the third clears the chain with an ALL CLEAR banner.">
+<title>오라 클래시 UI · 체크박스</title>
+<meta name="description" content="첫 항목은 완벽 받아치기, 두 번째는 육각 방벽 파괴, 마지막은 완료 배너와 3연쇄로 이어집니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="checkbox.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>Checkboxes</h1>
-  <p class="sub">A list of three checkboxes that fight back. The first check is a perfect parry, the second shatters a hexagonal guard into crystal shards, and the third clears the chain with an ALL CLEAR banner. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/checkbox">Docs</a></p>
-  <div class="stage"><aura-checkbox items="Lint|Test|Ship" demo status></aura-checkbox></div>
-  <p class="hint">Tick all three, top to bottom.</p>
+  <h1>체크박스</h1>
+  <p class="sub">첫 항목은 완벽 받아치기, 두 번째는 육각 방벽 파괴, 마지막은 완료 배너와 3연쇄로 이어집니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/checkbox">원작 문서(영문)</a></p>
+  <div class="stage"><aura-checkbox items="린트|테스트|출시" demo status></aura-checkbox></div>
+  <p class="hint">위에서부터 세 항목에 체크하세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in checkbox.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-checkbox');
   const el = document.querySelector('aura-checkbox'), said = document.querySelector('.said');
-  for (const t of ["change"]) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of ["change"]) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
