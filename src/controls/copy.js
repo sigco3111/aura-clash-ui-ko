@@ -398,7 +398,7 @@ export class AuraCopy extends AuraElement {
         const [cx, cy] = centerOf();
         const el = getElement();
         clearLiveStamps();
-        pushLiveStamp('ピキィン!', { x: cx + 98, y: cy - 92, palette: el.sfx, size: 28, tilt: -9, tremble: 1.5, zIndex: 20 });
+        pushLiveStamp('찌잉!', { x: cx + 98, y: cy - 92, palette: el.sfx, size: 28, tilt: -9, tremble: 1.5, zIndex: 20 });
         line.textContent = '01 THUNDERCLAP STANCE — ground-arc electric ring grounding under the bar. Click COPY to flash!';
         announce('Thunderclap stance charged');
       }
@@ -431,8 +431,8 @@ export class AuraCopy extends AuraElement {
           colors: [el.hex.pri, el.hex.sec, el.hex.light, '#ffffff'],
         });
         clearLiveStamps();
-        pushLiveStamp('霹靂一閃!!', { x: cx + 10, y: cy - 102, palette: clPal, size: 33, tilt: -7, tremble: 2.2, zIndex: 20 });
-        pushLiveStamp('ズバッ!', { x: cx + 114, y: cy + 84, palette: clPal, size: 29, tilt: -11, tremble: 1.8, zIndex: 20 });
+        pushLiveStamp('번개 일섬!!', { x: cx + 10, y: cy - 102, palette: clPal, size: 33, tilt: -7, tremble: 2.2, zIndex: 20 });
+        pushLiveStamp('서걱!', { x: cx + 114, y: cy + 84, palette: clPal, size: 29, tilt: -11, tremble: 1.8, zIndex: 20 });
         line.textContent = '02 THUNDERCLAP FLASH-CLEAVE — Horizontal cyan smear + golden Z-bolt cleaving command to clipboard!';
         announce('Thunderclap flash cleave executed');
 
@@ -457,7 +457,7 @@ export class AuraCopy extends AuraElement {
         const el = getElement();
         const cpPal = el.id === 'thunder' ? 'solar' : el.sfx;
         clearLiveStamps();
-        pushLiveStamp('コピー完了!', { x: cx + 112, y: cy - 82, palette: cpPal, size: 26, tilt: -7, tremble: 0.8, zIndex: 20 });
+        pushLiveStamp('복사 완료!', { x: cx + 112, y: cy - 82, palette: cpPal, size: 26, tilt: -7, tremble: 0.8, zIndex: 20 });
         line.textContent = `03 COPIED · EMBER AFTERGLOW — ${bar.dataset.text} is in your clipboard. Click ✓ COPIED to reset.`;
         announce(`Copied ${bar.dataset.text} to the clipboard`);
       }

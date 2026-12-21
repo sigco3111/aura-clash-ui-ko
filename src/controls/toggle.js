@@ -579,8 +579,8 @@ export class AuraToggle extends AuraElement {
             });
           }
 
-          spawnSfx(row, 'シュッ!', { x: m.bx + 8,  y: m.by - 58, palette: 'cyan', size: 28, tilt: -10, dur: 780 });
-          spawnSfx(row, '瞬歩!',   { x: m.bx + m.bw + 10, y: m.by - 44, palette: 'cyan', size: 29, tilt: -7, dur: 800 });
+          spawnSfx(row, '슉!', { x: m.bx + 8,  y: m.by - 58, palette: 'cyan', size: 28, tilt: -10, dur: 780 });
+          spawnSfx(row, '순간 이동!',   { x: m.bx + m.bw + 10, y: m.by - 44, palette: 'cyan', size: 29, tilt: -7, dur: 800 });
 
           btn.setAttribute('aria-checked', 'true');
           btn.classList.add('dashing');
@@ -679,7 +679,7 @@ export class AuraToggle extends AuraElement {
             }
 
             fxFront.sparks(toX, m.cy, { n: 32, speed: 290, dur: 520, colors: ['#38ecff', '#ffcf38', '#ff3a6e', '#ffffff'], size: 4.0 });
-            spawnSfx(row, 'ドンッ!!', { x: toX + 26, y: m.by - 58, palette: 'solar', size: 34, tilt: -8, dur: 940 });
+            spawnSfx(row, '콰앙!!', { x: toX + 26, y: m.by - 58, palette: 'solar', size: 34, tilt: -8, dur: 940 });
             line.textContent = '02 MACH SONIC BOOM! Triple shock-cone + plasma crescents on impact!';
           }, boomDelay));
 
@@ -689,7 +689,7 @@ export class AuraToggle extends AuraElement {
             isLockedOn = true;
             placeTpAura();
             aura.on = true;
-            spawnSfx(row, 'メラメラッ!!', { x: m.midX + 6, y: m.by - 94, palette: 'arcane', size: 28, tilt: -5, dur: 1320 });
+            spawnSfx(row, '화르륵!!', { x: m.midX + 6, y: m.by - 94, palette: 'arcane', size: 28, tilt: -5, dur: 1320 });
             line.textContent = '03 OVERDRIVE LOCKED ON — roaring cyan-violet plasma flames & orbiting ribbons.';
           }, boomDelay + (cinematic ? 980 : 320)));
 
@@ -714,7 +714,7 @@ export class AuraToggle extends AuraElement {
           );
           fxFront.bolt(fromX + 12, m.cy, toX - 10, m.cy, { dur: 210, width: 2.4, jag: 0.25, midColor: '#b8f4ff', outerColor: '#2660ff', outerColorDark: '#38ecff' });
           fxFront.ring(toX, m.cy, { r0: 8, r1: 48, dur: 300, color: '#58ecff', outerColor: '#6b38ff', width: 5.5 });
-          spawnSfx(row, 'シュンッ!', { x: toX - 20, y: m.by - 48, palette: 'cyan', size: 24, tilt: 9, dur: 660 });
+          spawnSfx(row, '휙!', { x: toX - 20, y: m.by - 48, palette: 'cyan', size: 24, tilt: 9, dur: 660 });
           line.textContent = 'Vanished back to standby stance.';
           announce('Turbo flash step disabled');
         }

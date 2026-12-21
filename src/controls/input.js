@@ -213,7 +213,7 @@ export class AuraInput extends AuraElement {
             dur: 280, bend: -16, width: 15, color: elK.hex.slash, midColor: elK.hex.slashMid,
           });
           fx.sparks(cx, cy, { n: 24, speed: 270, dur: 480, debris: true, colors: elK.hex.sparks });
-          spawnSfx(wrap, hits >= 5 ? '極・発動!!' : 'ゴゴゴッ!', {
+          spawnSfx(wrap, hits >= 5 ? '필살기 발동!!' : '쿠구궁!', {
             x: cx - 32, y: input.offsetTop - 26, palette: elK.sfx, size: 25, tilt: -9, dur: 820,
           });
           line.textContent = `COMBO FINISHER (${hits} HITS) · "${cmd}"!`;

@@ -470,17 +470,17 @@ export class AuraMeter extends AuraElement {
             fx.glint(edgeX, PILL_CY, { r: 26, dur: 240, color: elL.hex.light });
             spawnMeterBolt(1, 'normal');
             fx.sparks(edgeX, PILL_CY, { n: 14, speed: 210, dur: 400, dir: -Math.PI * 0.72, spread: 1.5, colors: elL.hex.sparks });
-            spawnSfx(meter, 'ゴッ!', { x: edgeX + 18, y: PILL_TOP - 42, palette: elL.sfx, size: 22, tilt: -10, dur: 580 });
+            spawnSfx(meter, '쿵!', { x: edgeX + 18, y: PILL_TOP - 42, palette: elL.sfx, size: 22, tilt: -10, dur: 580 });
           }
           line.textContent = `LV.1 — ${elL.label} ki ignited.`;
         } else if (level === 2) {
-          // 2ND NOTCH: ALL HELL BREAKS LOOSE WITH BOLD JAPANESE MANGA BURSTS!
+          // 2ND NOTCH: ALL HELL BREAKS LOOSE WITH BOLD MANGA BURSTS!
           aura.setPalette(elL.aura);
           aura.height = 74;
           aura.level = 2.28;
           aura.speed = 2.3;
           aura.on = true;
-          setLiveStamp('ゴゴゴッ!', { x: w * 0.78, y: PILL_TOP - 68, palette: elL.sfx, size: 26, tilt: -9, tremble: 1.8 });
+          setLiveStamp('쿠구궁!', { x: w * 0.78, y: PILL_TOP - 68, palette: elL.sfx, size: 26, tilt: -9, tremble: 1.8 });
           if (!quiet) {
             flashHot(cell, 1200);
             sound.levelUp(2);
@@ -491,17 +491,17 @@ export class AuraMeter extends AuraElement {
             fx.ring(edgeX, PILL_CY, { r0: 20, r1: 148, dur: 350, color: elL.hex.light, outerColor: elL.hex.pri, width: 6, aspect: 0.36, tilt: -0.18 });
             spawnMeterBolt(5, 'wild');
             fx.sparks(edgeX, PILL_CY, { n: 34, speed: 320, dur: 560, debris: true, size: 4.8, colors: elL.hex.sparks });
-            spawnSfx(meter, 'バチバチッ!!', { x: Math.min(w - 50, edgeX), y: PILL_TOP - 92, palette: elL.sfx, size: 29, tilt: -11, dur: 820 });
+            spawnSfx(meter, '파직파직!!', { x: Math.min(w - 50, edgeX), y: PILL_TOP - 92, palette: elL.sfx, size: 29, tilt: -11, dur: 820 });
           }
           line.textContent = 'LV.2 — Ground cracking, plasma ribbons & lightning storm!';
         } else if (level === 3) {
-          // LV.3 MAX: COLOSSAL JAPANESE MANGA BURSTS & LIVING OVERDRIVE!
+          // LV.3 MAX: COLOSSAL MANGA BURSTS & LIVING OVERDRIVE!
           aura.setPalette(elL.aura);
           aura.height = 98;
           aura.level = 3.0;
           aura.speed = 3.0;
           aura.on = true;
-          setLiveStamp('極・限界突破!!', { x: w * 0.74, y: PILL_TOP - 74, palette: elL.id === 'solar' ? 'overdrive' : elL.sfx, size: 29, tilt: -10, tremble: 2.8 });
+          setLiveStamp('한계 돌파!!', { x: w * 0.74, y: PILL_TOP - 74, palette: elL.id === 'solar' ? 'overdrive' : elL.sfx, size: 29, tilt: -10, tremble: 2.8 });
           lastAmbientSfxAt = performance.now() - 480;
           if (!quiet) {
             flashHot(cell, 1600);
@@ -515,7 +515,7 @@ export class AuraMeter extends AuraElement {
             fx.ring(w * 0.50, PILL_CY, { r0: 14, r1: 165, dur: 340, color: '#d09eff', outerColor: '#622ae8', width: 5, aspect: 0.45, tilt: 0 });
             spawnMeterBolt(10, 'ultra');
             fx.sparks(w * 0.50, PILL_CY, { n: 58, speed: 425, dur: 720, debris: true, size: 5.6 });
-            spawnSfx(meter, 'キィィィン!!', { x: w * 0.52, y: 18, palette: 'impact', size: 38, tilt: -12, dur: 1050 });
+            spawnSfx(meter, '키이잉!!', { x: w * 0.52, y: 18, palette: 'impact', size: 38, tilt: -12, dur: 1050 });
           }
           line.textContent = 'LV.3 MAX — Full overdrive aura, plasma storm & shockwaves!';
           announce('Super meter reached Level 3 Maximum Overdrive');
@@ -582,11 +582,11 @@ export class AuraMeter extends AuraElement {
         });
       });
 
-      const AMBIENT_JP = [
-        { txt: 'バリバリッ!', pal: 'cyan' },
-        { txt: 'ゴゴゴゴ!!', pal: 'solar' },
-        { txt: 'バチッ!', pal: 'cyan' },
-        { txt: 'ドドドッ!', pal: 'overdrive' },
+      const AMBIENT_SFX = [
+        { txt: '빠지직!', pal: 'cyan' },
+        { txt: '쿠구구궁!!', pal: 'solar' },
+        { txt: '파직!', pal: 'cyan' },
+        { txt: '두두둥!', pal: 'overdrive' },
       ];
       let ambientIdx = 0;
 
@@ -634,10 +634,10 @@ export class AuraMeter extends AuraElement {
             });
           }
 
-          // Rhythmic living Japanese manga onomatopoeia pops bursting off the storm at LV.3!
+          // Rhythmic living manga onomatopoeia pops bursting off the storm at LV.3!
           if (level >= 3 && now - lastAmbientSfxAt > 1350) {
             lastAmbientSfxAt = now;
-            const pick = AMBIENT_JP[ambientIdx++ % AMBIENT_JP.length];
+            const pick = AMBIENT_SFX[ambientIdx++ % AMBIENT_SFX.length];
             const leftSide = ambientIdx % 2 === 0;
             spawnSfx(meter, pick.txt, {
               x: leftSide ? curW * 0.14 : curW * 0.90,

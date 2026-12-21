@@ -514,7 +514,7 @@ export class AuraCheckbox extends AuraElement {
         );
         crownFlares.push({ t0: now + 60, dur: 940, x: crownX, y: crownY });
         fxFront.sparks(crownX, crownY, { n: 28, speed: 240, dur: 580, colors: ['#ffcf38', '#38ecff', '#ffffff'], debris: true, size: 4.2 });
-        spawnSfx(wrap, '完全制覇!!', { x: listEl.offsetLeft + 102, y: listEl.offsetTop - 52, palette: 'solar', size: 30, tilt: -7, dur: 1240 });
+        spawnSfx(wrap, '완전 제패!!', { x: listEl.offsetLeft + 102, y: listEl.offsetTop - 52, palette: 'solar', size: 30, tilt: -7, dur: 1240 });
         line.textContent = 'ALL CLEAR · 3× CHAIN! Every task parried & guard-crushed.';
         announce('All three tasks completed — 3x chain clear');
       }
@@ -559,7 +559,7 @@ export class AuraCheckbox extends AuraElement {
               });
             }
             fxFront.sparks(bx, by, { n: 20, speed: 230, dur: 480, colors: ['#58ecff', '#ffbe2e', '#ff3a6e', '#ffffff'], size: 3.8 });
-            spawnSfx(wrap, 'パリンッ!!', { x: listEl.offsetLeft + 102, y: listEl.offsetTop - 44, palette: 'solar', size: 28, tilt: -10, dur: 880 });
+            spawnSfx(wrap, '쨍그랑!!', { x: listEl.offsetLeft + 102, y: listEl.offsetTop - 44, palette: 'solar', size: 28, tilt: -10, dur: 880 });
             line.textContent = '02 GUARD CRUSH! Hex crystal barrier shattered — golden check carved!';
             announce('Ship v2 release guard crushed and checked');
           } else {
@@ -570,7 +570,7 @@ export class AuraCheckbox extends AuraElement {
             parryStars.push({ t0: performance.now(), dur: 520, x: bx, y: by, scale: 1.05, rot: Math.random() * 0.4 });
             fxFront.sparks(bx, by, { n: 18, speed: 215, dur: 420, colors: ['#ffcf38', '#38ecff', '#ffffff'], size: 3.4 });
             if (rd.role === 'parry') {
-              spawnSfx(wrap, 'ガキンッ!!', { x: listEl.offsetLeft + 92, y: listEl.offsetTop - 44, palette: 'cyan', size: 28, tilt: -11, dur: 860 });
+              spawnSfx(wrap, '캉!!', { x: listEl.offsetLeft + 92, y: listEl.offsetTop - 44, palette: 'cyan', size: 28, tilt: -11, dur: 860 });
               line.textContent = '01 PERFECT PARRY! Metallic Sekiro/SF3 clang locked Deploy to production.';
               announce('Deploy to production parried and checked');
             }

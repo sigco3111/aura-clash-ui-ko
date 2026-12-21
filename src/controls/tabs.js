@@ -169,7 +169,7 @@ export class AuraTabs extends AuraElement {
           if (nextTab.dataset.stance === 'volt' || el.id === 'thunder') {
             fx.bolt(from.x, from.y, to.x, to.y, { dur: 220, width: 2.2, midColor: el.hex.boltMid, outerColor: el.hex.boltOut, outerColorDark: el.hex.boltDark });
           }
-          spawnSfx(wrap, 'ザンッ!', { x: to.x, y: to.y - 46, palette: el.sfx, size: 23, tilt: dirRight ? -10 : 9, dur: 640 });
+          spawnSfx(wrap, '스윽!', { x: to.x, y: to.y - 46, palette: el.sfx, size: 23, tilt: dirRight ? -10 : 9, dur: 640 });
           line.textContent = `Tagged into ${nextTab.textContent} (${el.label.toUpperCase()} stance active).`;
           announce(`${nextTab.textContent} selected`);
         }

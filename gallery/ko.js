@@ -241,12 +241,19 @@ function watch(node) {
     }
   }).observe(node,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
 }
+const koFont = '"Lab Hangul UI", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif';
 export function localizeGallery(body) {
+  const headingStyle = document.createElement('style');
+  headingStyle.textContent = `html[lang="ko"] :is(h1,h2,h3) { font-family: ${koFont}; }`;
+  document.head.append(headingStyle);
   watch(body);
   for(const control of body.querySelectorAll('main [demo]')) {
     if(!control.shadowRoot) continue;
     const style=document.createElement('style');
-    style.textContent=':host([demo]){font-family:"Lab Hangul UI",system-ui,sans-serif}:host([demo]) :is(button,input,label,.msg,.tabpanel){font-family:"Lab Hangul UI",system-ui,sans-serif}';
+    style.textContent = `
+      :host([demo]) .ac-body { font-family: ${koFont}; --font-anime: ${koFont}; }
+      :host([demo]) :is(button,input,label,.msg,.tabpanel,.val,.lv,.en,.df-hint,.dv-meta) { font-family: ${koFont}; }
+    `;
     control.shadowRoot.append(style);
     watch(control.shadowRoot);
   }

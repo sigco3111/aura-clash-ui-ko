@@ -480,13 +480,13 @@ export class AuraSlider extends AuraElement {
         const cx = x0 + (x1 - x0) * (target / 100);
 
         if (clashStage === 0) {
-          setLiveStamp('ギギギッ!', { x: w * 0.5 + 78, y: RAIL_CY - 62, palette: 'cyan', size: 20, tilt: -10, tremble: 1.5 });
+          setLiveStamp('끼기긱!', { x: w * 0.5 + 78, y: RAIL_CY - 62, palette: 'cyan', size: 20, tilt: -10, tremble: 1.5 });
           line.textContent = 'Deadlock. Drag right or left to overpower and break the opposing beam.';
           return;
         }
 
         if (clashStage === 1) {
-          setLiveStamp('押せッ!!', {
+          setLiveStamp('밀어붙여!!', {
             x: isCyan ? w * 0.36 : w * 0.64,
             y: RAIL_CY - 66,
             palette: isCyan ? 'cyan' : 'solar',
@@ -509,7 +509,7 @@ export class AuraSlider extends AuraElement {
               n: 26, speed: 290, dur: 480, debris: true, size: 4.4,
               colors: isCyan ? ['#38e4ff', '#1c64ff', '#ffffff', '#ffbe2e'] : ['#ffbe2e', '#e8194a', '#ffffff'],
             });
-            spawnSfx(box, 'バチバチッ!!', {
+            spawnSfx(box, '파직파직!!', {
               x: Math.max(92, Math.min(w - 92, cx)),
               y: RAIL_CY + 66,
               palette: isCyan ? 'cyan' : 'solar',
@@ -523,7 +523,7 @@ export class AuraSlider extends AuraElement {
             : 'OVERPOWERING — Solar Crimson beam crushing the opposing beam!';
         } else if (clashStage === 2) {
           const capX = isCyan ? x1 : x0;
-          setLiveStamp('完全撃破!!', {
+          setLiveStamp('완전 격파!!', {
             x: isCyan ? w * 0.36 : w * 0.64,
             y: RAIL_CY - 74,
             palette: isCyan ? 'cyan' : 'overdrive',
@@ -551,7 +551,7 @@ export class AuraSlider extends AuraElement {
               n: 52, speed: 370, dur: 660, debris: true, size: 5.2,
               colors: isCyan ? ['#38e4ff', '#ffbe2e', '#ffffff', '#1c56ff'] : ['#ffbe2e', '#ff2450', '#ffffff', '#38e4ff'],
             });
-            spawnSfx(box, 'ドォォォン!!', {
+            spawnSfx(box, '콰아앙!!', {
               x: isCyan ? w * 0.80 : w * 0.20,
               y: RAIL_CY + 72,
               palette: 'impact',
@@ -680,13 +680,13 @@ export class AuraSlider extends AuraElement {
         });
       });
 
-      const AMBIENT_CLASH_JP = [
-        { txt: 'バリバリッ!', pal: 'cyan' },
-        { txt: 'ゴゴゴゴ!!', pal: 'solar' },
-        { txt: 'バチッ!', pal: 'cyan' },
+      const AMBIENT_CLASH_SFX = [
+        { txt: '빠지직!', pal: 'cyan' },
+        { txt: '쿠구구궁!!', pal: 'solar' },
+        { txt: '파직!', pal: 'cyan' },
       ];
 
-      // Start cleanly in Deadlock with subtle trembling ギギギッ!
+      // Start cleanly in Deadlock with subtle trembling 끼기긱!
       enterStage(0, 1, true);
 
       (function clashTick(now) {
@@ -767,11 +767,11 @@ export class AuraSlider extends AuraElement {
             }
           }
 
-          // Ambient Japanese manga bursts during Beam Break Overdrive!
+          // Ambient manga bursts during Beam Break Overdrive!
           if (clashStage === 2 && now - lastAmbientSfx > 1250) {
             lastAmbientSfx = now;
             const w = box.clientWidth;
-            const pick = AMBIENT_CLASH_JP[ambientIdx++ % AMBIENT_CLASH_JP.length];
+            const pick = AMBIENT_CLASH_SFX[ambientIdx++ % AMBIENT_CLASH_SFX.length];
             const topSide = ambientIdx % 2 === 0;
             spawnSfx(box, pick.txt, {
               x: winSide >= 0 ? (topSide ? w * 0.24 : w * 0.84) : (topSide ? w * 0.76 : w * 0.16),

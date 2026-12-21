@@ -1,4 +1,4 @@
-// SfxText: Procedural hand-inked vector SVG anime katakana onomatopoeia.
+// SfxText: Procedural hand-inked vector SVG sound effects in Hangul.
 // Renders skewed, staggered, double-stroked manga sound effects with crisp
 // vertical gradients, chromatic drop shadows, and snappy spring pop-in motion.
 
@@ -11,6 +11,8 @@ const PALETTES = {
   impact:   { top: '#ffffff', mid: '#ffe478', bot: '#ff1f4a', stroke: '#110c1c', shadow: '#110c1c' },
   overdrive:{ top: '#ffffff', mid: '#fff08a', bot: '#ff2442', stroke: '#120b1c', shadow: '#ff9618' },
 };
+
+export const SFX_FONT = "'Lab Hangul UI', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', ui-sans-serif, system-ui, sans-serif";
 
 let uid = 0;
 
@@ -44,17 +46,18 @@ function buildSfxElement(text, {
   });
 
   const tspans = chars.map((ch, i) => {
-    const isSmall = 'ァィゥェォッャュョ・'.includes(ch);
+    const isSpace = ch === ' ';
+    const isSmall = ch === '·';
     const isBang = ch === '!' || ch === '！';
     const dy = (i % 2 === 0 ? -2.0 : 2.2) + (isSmall ? 3.2 : 0) - (isBang ? 2.5 : 0);
     const fs = isSmall ? size * 0.78 : isBang ? size * 1.16 : size * (1 + (i === 0 ? 0.14 : 0));
     const dx = i === 0 ? 0 : -size * 0.05;
-    return `<tspan dx="${dx.toFixed(1)}" dy="${dy.toFixed(1)}" font-size="${fs.toFixed(1)}">${ch}</tspan>`;
+    return `<tspan dx="${dx.toFixed(1)}" dy="${dy.toFixed(1)}" font-size="${fs.toFixed(1)}">${isSpace ? '&#160;' : ch}</tspan>`;
   }).join('');
 
   const cx = w / 2;
   const cy = h * 0.62;
-  const fontAttr = `font-family="'Noto Sans CJK JP Black', 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Kaku Gothic StdN', ui-sans-serif, system-ui, sans-serif" font-weight="900" font-style="italic" text-anchor="middle"`;
+  const fontAttr = `font-family="${SFX_FONT}" font-weight="900" font-style="italic" text-anchor="middle"`;
 
   wrap.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="visible" aria-hidden="true">
     <defs>
