@@ -1,110 +1,56 @@
-# Aura Clash UI
+# 오라 클래시 UI · Aura Clash UI 한국어판
 
-Twelve ordinary web controls with fighting-game effects. At rest they are a button, a slider, a checkbox. Use one and it fights back: a held button blows out an impact frame, a slider becomes two energy beams pushing against each other, a progress bar powers up through three levels to an overdrive aura, and a notification lands like a super-move cut-in.
+누르면 필살기가 터지는 버튼, 두 광선이 경쟁하는 슬라이더, 긴장감 있는 컷인 알림. 평범한 웹 컨트롤 12종에 격투 게임의 시각·음향 효과를 입힌 웹 컴포넌트 모음입니다. 한국어판은 갤러리와 각각의 단독 데모에서 설명, 컨트롤, 상태 메시지를 한국어로 보여 줍니다.
 
-Every effect is drawn live in code. WebGL2 shaders do the auras, flames and beams; Canvas2D does the sakuga work (stepped lightning, crescent slashes, crystal shatter, tumbling debris cubes); the katakana sound effects (ドゴォン!, バチバチッ!, ザンッ!) are inked SVG; and there are 30 sampled sound effects, with a synthesized fallback when they're missing. No images, no video, no dependencies. MIT licensed.
+[원작 소스](https://github.com/finktheartist/aura-clash-ui) · [영문 원본 README](README.en.md)
 
-**Live:** https://aura-clash-ui.vercel.app
+## 한국어 갤러리 화면
 
-## The twelve
+![어두운 테마에서 번개 속성으로 재생한 한국어 갤러리](ko-gallery.webp)
 
-| | element | what happens |
-|---|---|---|
-| [Button](button/) | `<aura-button>` | Hold it and pressure rings close in; let go for a two-frame black-and-white impact, a ki flare, debris cubes and ドゴォン!. |
-| [Slider](slider/) | `<aura-slider>` | Two beams clash in the middle. Drag and one side overpowers the other; at either end the losing beam breaks. |
-| [Progress](meter/) | `<aura-meter>` | Powers up through LV.1, LV.2 and LV.3 MAX, with cracks, ribbons, a lightning storm and shockwaves. |
-| [Checkboxes](checkbox/) | `<aura-checkbox>` | Three rows: a perfect parry, a guard that shatters into crystal, and a three-hit chain that clears with a banner. |
-| [Toggle](toggle/) | `<aura-toggle>` | Flash-steps on, leaving afterimages and a sonic boom, and locks into overdrive. Off snuffs it in smoke. |
-| [Tabs](tabs/) | `<aura-tabs>` | A curved energy slash flies to the new tab, which burns with a flame, volt or void aura. |
-| [Text input](input/) | `<aura-input>` | Focus lights a ki aura and lifts pebbles; keys throw sparks and count a combo; Enter lands a finisher. |
-| [Radio group](radio/) | `<aura-radio>` | Twin homing bolts spiral into the picked dot and burst in its element's colour. |
-| [Hold to confirm](hold/) | `<aura-hold>` | A rune seal draws itself as you hold, gravity implodes, and at 100% it detonates into a crater. |
-| [Notification](toast/) | `<aura-toast>` | The area dims, an eye-glint cut-in slams across, and the message lands burning. Close it and it's sliced in half. |
-| [File dropzone](dropzone/) | `<aura-dropzone>` | Pentagon glyphs light around a file you drag in; drop it and lasers lock on and forge it into a crystal. |
-| [Copy button](copy/) | `<aura-copy>` | Lightning grounds under the bar on hover; a click cleaves across it and copies the text. |
+![한국어 확인 버튼과 컷인 알림의 실행 화면](ko-controls.webp)
 
-## Try them
+## 12개 컨트롤
 
-Live gallery: https://aura-clash-ui.vercel.app/gallery/
+| 컨트롤 | 조작과 연출 |
+| --- | --- |
+| 버튼 | 길게 눌러 기를 모은 뒤 떼면 흑백 충격 화면과 파편이 터집니다. |
+| 슬라이더 | 중앙에서 대치하던 두 광선이 입력에 따라 밀고 밀리며, 양 끝에서는 한쪽이 파괴됩니다. |
+| 진행 표시 | 충전이 LV.1, LV.2, LV.3을 지나며 번개와 플라스마, 최대 출력의 충격파가 차례로 나타납니다. |
+| 체크박스 | 세 항목이 차례로 받아치기, 방어막 파괴, 3연쇄 완료를 보여 줍니다. |
+| 토글 | 켜면 잔상과 충격파를 남기고 오버드라이브가 유지됩니다. 끄면 연기와 함께 사라집니다. |
+| 탭 | 탭을 선택하면 베기가 날아가고 화염, 번개 또는 공허 자세가 활성화됩니다. 방향키도 지원합니다. |
+| 텍스트 입력 | 입력창에 포커스하면 기운이 모이고, 키를 누르면 연속기가 쌓이며 Enter가 마무리 일격을 발동합니다. |
+| 라디오 그룹 | 화염, 번개, 질풍 중 하나를 고르면 유도탄이 선택점에 터집니다. |
+| 길게 눌러 확인 | 문양과 중력 붕괴 효과가 찰 때까지 누르면 폭발하고, 일찍 놓으면 초기 상태로 돌아갑니다. |
+| 알림 | 화면이 어두워지고 눈빛 컷인이 지나간 뒤 메시지가 들어옵니다. 닫기 버튼은 알림을 반으로 가릅니다. |
+| 파일 드롭존 | 파일을 놓으면 오각 문양과 레이저가 파일을 수정으로 연성합니다. 효과를 보는 데 업로드 서버는 필요하지 않습니다. |
+| 복사 버튼 | 마우스를 올리면 방전 효과가 나타나며 클릭하면 번개가 막대를 가르면서 텍스트를 클립보드에 넣습니다. |
 
-Or run it yourself:
-
-```sh
-python3 -m http.server 8000     # from this folder
-# open http://localhost:8000/
-```
-
-## Use one
-
-Each control is one ES module that defines its element. Copy the file into your project (or install it with the shadcn CLI, which puts it in `public/aura-clash-ui/`):
+## 실행과 사용
 
 ```sh
-npx shadcn add finktheartist/aura-clash-ui/button
-npx shadcn add finktheartist/aura-clash-ui/sounds     # optional: the sampled sound effects
+python3 -m http.server 8000
 ```
 
-Then load it and use the element:
+저장소 루트에서 실행한 뒤 `http://localhost:8000/`을 엽니다. 빌드 없이 실행하며, 갤러리 상단에서 속성, 배경 테마, 12 FPS 애니메이션 모드와 소리를 바꿀 수 있습니다. 컨트롤 제목을 누르면 단독 데모로 이동합니다. 각 갤러리 카드에서 HTML, JavaScript, 설치 명령 또는 AI용 지시문을 복사할 수 있습니다. 클립보드 접근은 HTTPS 또는 로컬 주소에서 이용하며, 브라우저가 쓰기를 막으면 수동 복사 입력란이 표시될 수 있습니다.
 
 ```html
-<script type="module" src="button/button.js"></script>
-<aura-button label="Deploy"></aura-button>
-
-<script type="module" src="slider/slider.js"></script>
+<script type="module" src="./aura-clash.js"></script>
+<aura-button label="발동"></aura-button>
 <aura-slider value="50"></aura-slider>
 ```
 
-Or load all twelve from one file:
+## 기술 상세
 
-```html
-<script type="module" src="aura-clash.js"></script>
-```
+- **컴포넌트와 이벤트:** HTML 커스텀 요소와 Shadow DOM으로 구성됩니다. 각 요소의 속성·프로퍼티는 원작대로 유지했습니다. 예를 들어 슬라이더는 `.value`와 `change`, 확인 요소는 `aura-confirm`, 입력 요소는 `aura-submit`을 지원합니다.
+- **시각 효과:** WebGL2 셰이더로 기운, 불꽃, 광선을 그립니다. Canvas 2D는 번개, 초승달, 수정 파편과 잔해를 그리고, 일본어 의성어는 의도된 SVG 효과로 남깁니다.
+- **공용 런타임과 소리:** `window.AuraClash`가 테마, 움직임, 속성, 사운드를 공유합니다. `sounds/`의 샘플 사운드를 우선 쓰며 사용할 수 없을 때는 원작의 합성음으로 대체합니다.
+- **한국어 레이어:** `gallery/ko.js`가 갤러리와 단독 데모의 화면·접근성 문자열만 번역합니다. 사용자가 입력한 값, 이벤트 ID, 속성 값, 복사되는 소스와 원작의 배포용 JS 묶음은 바꾸지 않습니다. 데모 사이트의 복사 HTML은 이 사이트 경로에서 실제 JS 파일을 참조합니다.
+- **소스 구조:** 공통 구현은 `src/`, 묶음 생성은 `tools/build.mjs`, 원작 기능 검증은 `tools/test.mjs`에 있습니다. 한국어 데모는 정적 경로와 상대 링크를 사용합니다.
 
-They behave like the controls they are. `<aura-slider>` has `.value` and fires `change`; `<aura-checkbox>` has `.checked`; `<aura-tabs>` has `.selected`; `<aura-input>` fires `aura-submit` on Enter; `<aura-hold>` fires `aura-confirm`; `<aura-dropzone>` opens a file picker and fires `aura-files`; `<aura-copy>` fires `aura-copy`. Each folder's README lists the attributes, properties and events.
+## 검증과 출처
 
-Any mix of files works on one page. Each carries the whole runtime; the first one loaded sets `window.AuraClash` and the rest use it, so they share one theme, one element and one sound engine.
+Chrome에서 한국어 갤러리와 실제 효과를 확인했습니다. 실기기와 모든 브라우저 조합을 검증한 것은 아닙니다.
 
-## Theme, motion, element, sound
-
-These are page-wide, so every control on the page changes together.
-
-```js
-AuraClash.setTheme('dark');          // 'paper' (default) or 'dark' (Midnight)
-AuraClash.setMotion('twos');         // 'smooth' (default) or 'twos': every effect steps at 12 fps, like hand-drawn animation
-AuraClash.setElement('thunder');     // 'arcane' (violet, default), 'thunder' (cyan and gold) or 'solar' (crimson)
-AuraClash.muted = true;
-AuraClash.sounds('/assets/sounds/'); // where your copy of the sounds folder is (default: next to the script)
-AuraClash.field(true);               // a WebGL glass backdrop behind the whole page, which the controls refract
-AuraClash.on((state) => { ... });    // hear about any of these changing
-```
-
-To start in a theme before any script runs, set it on the page: `<html data-aura-theme="dark" data-aura-motion="twos" data-aura-element="solar">`.
-
-## Things to know
-
-- **The effects spill.** They reach up to about 200 pixels past each control, on purpose. A parent with `overflow: hidden` cuts them off. So they never make the page scroll sideways, the runtime sets `overflow-x: clip` on `<html>` and `<body>` at zero specificity; your own rule for either wins.
-- **They're heavy, in the good way.** Each control file is about 210 KB minified (aura-clash.js is 460 KB), mostly shaders. A page of a dozen controls runs fine; a page of a hundred won't.
-- **The `demo` attribute** adds each control's preset buttons (the gallery uses it), and `status` shows the line of commentary under it. `featured` gives the bigger, calmer idle the original showcase used for single controls.
-- **Checked in Chrome** with real mouse and key events (`node tools/test.mjs`). Not yet tried in Safari or Firefox, or with a screen reader.
-
-## How it's built
-
-`src/` is the source: `src/engine/` holds the shared effect engines (the WebGL2 aura shader, the Canvas2D sakuga engine, the dropzone and copy-bar shaders, the glass field, the lettering and the sound engine), `src/controls/` has one file per control, `src/runtime.js` gives each control a shadow root and its effect layers, and `src/styles.css` is the one stylesheet every control shares. `node tools/build.mjs` bundles them with esbuild into the files above, which are committed so the repo works without a build step.
-
-```sh
-npm install
-npm run build      # src/ → aura-clash.js and <name>/<name>.js
-node tools/docs.mjs   # the demo pages, READMEs, registry.json and llms.txt
-npm test           # real mouse and key events against every control (serve the folder on :8231 first)
-```
-
-The set started as one showcase page built with Gemini, then was taken apart into these twelve elements.
-
-## Thanks
-
-Some of the shader and effect techniques were learned from these open-source projects: [CJT-Jackton/URP-Anime-Crystal-Shader](https://github.com/CJT-Jackton/URP-Anime-Crystal-Shader), [MirzaBeig/Anime-Speed-Lines](https://github.com/MirzaBeig/Anime-Speed-Lines), [GarrettGunnell/Post-Processing](https://github.com/GarrettGunnell/Post-Processing), [IRCSS/Stylized-Sword-Aura](https://github.com/IRCSS/Stylized-Sword-Aura), [GDQuest/godot-shaders](https://github.com/gdquest-demos/godot-shaders) and [AvatarCastingAbilitiesThreeJS](https://github.com/achrefelouafi/AvatarCastingAbilitiesThreeJS).
-
-Sound effects were generated with ElevenLabs.
-
-## License
-
-MIT. Made by [Justin Finkelman](https://finktheartist.tech).
+원작 Justin Finkelman의 [Aura Clash UI](https://github.com/finktheartist/aura-clash-ui)는 [MIT](LICENSE)입니다. **Lab Hangul UI**는 [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr)의 이름을 바꾼 한글 부분 글꼴로 [SIL OFL 1.1](gallery/OFL-Lab-Hangul.txt)을 따릅니다.
