@@ -1,7 +1,7 @@
 // This presentation layer is enabled by the Korean gallery only. Standalone
 // component APIs, arbitrary user text, radio values, code and effects stay unchanged.
 const glossary = new Map(Object.entries({
-  "Twelve ordinary controls with fighting-game effects drawn live in code: WebGL2 shaders, sakuga lines, inked katakana. Each one is a custom element you can drop into a page.": "평범한 웹 컨트롤 12개에 격투 게임 연출을 얹었습니다. WebGL2 셰이더, 손그림 액션선과 일본어 효과음을 코드로 실시간 그립니다. 각 컨트롤은 웹페이지에 삽입할 수 있는 커스텀 요소입니다.",
+  "Twelve ordinary controls with fighting-game effects drawn live in code: WebGL2 shaders, sakuga lines, inked katakana. Each one is a custom element you can drop into a page.": "평범한 웹 컨트롤 12개에 격투 게임 연출을 얹었습니다. WebGL2 셰이더, 손그림 액션선과 한글 효과음을 코드로 실시간 그립니다. 각 컨트롤은 웹페이지에 삽입할 수 있는 커스텀 요소입니다.",
   "Source": "원작 소스",
   "Justin Finkelman's profiles": "Justin Finkelman의 프로필",
   "Element": "속성",
@@ -244,7 +244,7 @@ function watch(node) {
 const koFont = '"Lab Hangul UI", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif';
 export function localizeGallery(body) {
   const headingStyle = document.createElement('style');
-  headingStyle.textContent = `html[lang="ko"] :is(h1,h2,h3) { font-family: ${koFont}; }`;
+  headingStyle.textContent = `html[lang="ko"] :is(h1,h2,h3,.actions button,.profiles a) { font-family: ${koFont}; }`;
   document.head.append(headingStyle);
   watch(body);
   for(const control of body.querySelectorAll('main [demo]')) {
