@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash Notification</title>
-<meta name="description" content="A notification that interrupts like a super move: the area dims, a slanted eye-glint cut-in strip slams across, and the message lands with a live fire border. Closing it slices it cleanly in half.">
+<title>오라 클래시 UI · 알림</title>
+<meta name="description" content="배경이 어두워지고 눈빛 컷인이 지나간 뒤 알림에 불꽃 테두리가 켜집니다. 닫을 때는 알림을 반으로 벱니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="toast.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>Notification</h1>
-  <p class="sub">A notification that interrupts like a super move: the area dims, a slanted eye-glint cut-in strip slams across, and the message lands with a live fire border. Closing it slices it cleanly in half. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/toast">Docs</a></p>
-  <div class="stage"><aura-toast heading="Saved" demo status></aura-toast></div>
-  <p class="hint">Press Send cut-in alert, then click ×.</p>
+  <h1>알림</h1>
+  <p class="sub">배경이 어두워지고 눈빛 컷인이 지나간 뒤 알림에 불꽃 테두리가 켜집니다. 닫을 때는 알림을 반으로 벱니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/toast">원작 문서(영문)</a></p>
+  <div class="stage"><aura-toast heading="저장됨" demo status></aura-toast></div>
+  <p class="hint">컷인 알림 보내기를 누른 뒤 ×를 누르세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in toast.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-toast');
   const el = document.querySelector('aura-toast'), said = document.querySelector('.said');
-  for (const t of ["aura-dismiss"]) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of ["aura-dismiss"]) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
