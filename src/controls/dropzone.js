@@ -1,3 +1,4 @@
+import { SFX_FONT } from '../engine/sfx-text.js';
 // <aura-dropzone>: generated from the Aura Clash showcase, then edited by hand. See dropzone/README.md.
 import { AuraElement, define } from '../runtime.js';
 import { SakugaDropGL } from '../engine/sakuga-gl.js';
@@ -111,11 +112,11 @@ export class AuraDropzone extends AuraElement {
 
       // 5 Pentagon Arcane Glyph nodes surrounding the dropbox (matches pentVertex() in sakuga-gl.js!)
       const PENT_NODES = [
-        { x:    0, y: -144, kanji: '封', delay: 0.00 }, // Top apex: Seal
-        { x:  166, y:  -46, kanji: '雷', delay: 0.08 }, // Upper-right: Lightning
-        { x:  104, y:  122, kanji: '焔', delay: 0.16 }, // Lower-right: Flame
-        { x: -104, y:  122, kanji: '虚', delay: 0.24 }, // Lower-left: Void
-        { x: -166, y:  -46, kanji: '陣', delay: 0.32 }, // Upper-left: Array
+        { x:    0, y: -144, rune: '봉', delay: 0.00 }, // Top apex: Seal
+        { x:  166, y:  -46, rune: '뇌', delay: 0.08 }, // Upper-right: Lightning
+        { x:  104, y:  122, rune: '불', delay: 0.16 }, // Lower-right: Flame
+        { x: -104, y:  122, rune: '허', delay: 0.24 }, // Lower-left: Void
+        { x: -166, y:  -46, rune: '진', delay: 0.32 }, // Upper-left: Array
       ];
       const glyphAlphas = [0, 0, 0, 0, 0];
       const glyphPopped = [false, false, false, false, false];
@@ -188,7 +189,7 @@ export class AuraDropzone extends AuraElement {
       ];
 
       // 14 tumbling 3D dark basalt Yutapon stone cubes erupting out of Stage 02 Meteor Impact
-      // (angled cleanly off-center so they frame the energy pillar & leave ズガァン!! 100% crisp!)
+      // (angled cleanly off-center so they frame the energy pillar & leave 콰아앙!! 100% crisp!)
       const blastCubes = [
         { a: -2.82, d: 138, sz: 23, rot0: 0.3, rv: -4.2, up: 28 },
         { a: -2.42, d: 122, sz: 14, rot0: 1.1, rv:  5.4, up: 38 },
@@ -940,7 +941,7 @@ export class AuraDropzone extends AuraElement {
             { per: 500, ph: 190, p0: [cx - 76, cy + 10], ctrl: [cx - 150, cy + 24], p1: [cx - 216, cy + 112], jag: 0.22, w: 8.4, forks: 2, split: true  },
             // 2: Sweeping orbital crescent blade arcing gracefully over top-left shoulder!
             { per: 420, ph: 110, p0: [cx - 48, cy - 24], ctrl: [cx - 144, cy - 60], p1: [cx - 196, cy - 42],  jag: 0.19, w: 6.4, forks: 1, split: false },
-            // 3: Secondary right-upper whip sweeping cleanly off right curve (keeps bottom-right 100% open for 完了!!)
+            // 3: Secondary right-upper whip sweeping cleanly off right curve (keeps bottom-right 100% open for 완료!!)
             { per: 440, ph: 270, p0: [cx + 102, cy + 0], ctrl: [cx + 166, cy - 18], p1: [cx + 188, cy - 68],  jag: 0.21, w: 5.8, forks: 1, split: false },
           ];
           for (let i = 0; i < slots.length; i++) {
@@ -1219,8 +1220,8 @@ export class AuraDropzone extends AuraElement {
           c.strokeRect(-11.5, -11.5, 23, 23);
           c.restore();
 
-          // Crisp centered arcane kanji glyph (封 雷 焔 虚 陣)
-          c.font = `900 17px 'Noto Sans CJK JP Black', 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif`;
+          // Crisp centered arcane rune glyph (봉 뇌 불 허 진)
+          c.font = `900 17px ${SFX_FONT}`;
           c.textAlign = 'center';
           c.textBaseline = 'middle';
           if (lit > 0.15) {
@@ -1230,14 +1231,14 @@ export class AuraDropzone extends AuraElement {
           } else {
             c.fillStyle = dark ? elG.crystal.runeD : elG.crystal.runeL;
           }
-          c.fillText(nd.kanji, 0, 1);
+          c.fillText(nd.rune, 0, 1);
           c.restore();
         }
         c.restore();
       }
 
       // Helper: draw crisp hand-inked Concept 1 · Arcane Alchemy Forge (engraved rune rings + orbiting ellipses + 8-facet amethyst crystal!)
-      const ALCHEMY_GLYPHS = ['封', '錬', '陣', '焔', '虚', '晶', '転', '印', '環', '結', '浄', '輝', '魔', '術', '核', '紋'];
+      const ALCHEMY_GLYPHS = ['봉', '련', '진', '불', '허', '정', '전', '인', '환', '결', '맑', '빛', '마', '술', '핵', '문'];
       function drawAlchemyForge(c, cx, cy, T, dark, impactU) {
         if (impactU < 0 || impactU >= 1) return;
         const tSec = T * 0.001;
@@ -1273,7 +1274,7 @@ export class AuraDropzone extends AuraElement {
           c.stroke();
         }
         // 16 tiny crisp arcane runes orbiting inside the concentric magic band!
-        c.font = `800 9.5px 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif`;
+        c.font = `800 9.5px ${SFX_FONT}`;
         c.textAlign = 'center';
         c.textBaseline = 'middle';
         c.fillStyle = dark ? crR.runeD : 'rgba(255, 252, 255, 0.94)';
@@ -1350,7 +1351,7 @@ export class AuraDropzone extends AuraElement {
         c.beginPath(); c.arc(0, 0, 108, 0, Math.PI * 2); c.stroke();
         c.beginPath(); c.arc(0, 0, 92, 0, Math.PI * 2); c.stroke();
 
-        c.font = `700 8.5px 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif`;
+        c.font = `700 8.5px ${SFX_FONT}`;
         c.textAlign = 'center';
         c.textBaseline = 'middle';
         c.fillStyle = dark ? cr.runeD : cr.runeL;
@@ -1534,7 +1535,7 @@ export class AuraDropzone extends AuraElement {
         const impactU = impactStart >= 0 ? (T - impactStart) / impactDur : -1;
         const el = getElement();
 
-        // 1. Crisp hand-inked 5-point Pentagon Arcane Glyph Medallions (封 雷 焔 虚 陣)!
+        // 1. Crisp hand-inked 5-point Pentagon Arcane Glyph Medallions (봉 뇌 불 허 진)!
         drawPentagonGlyphs(c, cx, cy, T, dark, lockU, impactU);
 
         // 2. Stage 01/02A: Levitating 3D Yutapon stone cubes around the hovered dropbox
@@ -1589,7 +1590,7 @@ export class AuraDropzone extends AuraElement {
         sound.dropHover();
         const [cx, cy] = centerOf();
         const elSfx = getElement().sfx;
-        setLiveStamp('ゴゴゴッ!', { x: cx - 108, y: cy - 94, palette: elSfx, size: 28, tilt: -11, tremble: 1.8, zIndex: 20 });
+        setLiveStamp('쿠구궁!', { x: cx - 108, y: cy - 94, palette: elSfx, size: 28, tilt: -11, tremble: 1.8, zIndex: 20 });
         line.textContent = '01 PENTAGON GLYPHS IGNITED — Release inside the dropbox to connect the purple lasers!';
         announce('Pentagon glyphs awakened around dropbox');
       }
@@ -1616,7 +1617,7 @@ export class AuraDropzone extends AuraElement {
         sound.crackle(1.8);
         const [cx, cy] = centerOf();
         const elSfx = getElement().sfx;
-        setLiveStamp('連成!!', { x: cx + 92, y: cy - 108, palette: elSfx, size: 29, tilt: -9, tremble: 2.2, zIndex: 20 });
+        setLiveStamp('연결!!', { x: cx + 92, y: cy - 108, palette: elSfx, size: 29, tilt: -9, tremble: 2.2, zIndex: 20 });
         line.textContent = '02 PENTAGON LASER SEAL — Purple laser lines locking & dissolving file into arcane flame!';
         announce('Pentagon lasers connecting and dissolving file');
 
@@ -1647,7 +1648,7 @@ export class AuraDropzone extends AuraElement {
         sound.dropImpact();
         const [cx, cy] = centerOf();
         const elSfx = getElement().sfx;
-        setLiveStamp('錬成!!', { x: cx + 104, y: cy - 114, palette: elSfx, size: 34, tilt: -7, tremble: 1.8, zIndex: 20 });
+        setLiveStamp('연성!!', { x: cx + 104, y: cy - 114, palette: elSfx, size: 34, tilt: -7, tremble: 1.8, zIndex: 20 });
         line.textContent = '02 ALCHEMY FORGE — Lotus spellfire & concentric rune rings transmuting file into an amethyst relic!';
         announce('Alchemy forge transmuting file into amethyst relic');
 
@@ -1675,7 +1676,7 @@ export class AuraDropzone extends AuraElement {
         const [cx, cy] = centerOf();
         const el = getElement();
         fxFront.ring(cx, cy, { r0: 26, r1: 122, dur: 420, color: el.hex.ring, outerColor: el.hex.ringOut, width: 4.5, aspect: 0.72 });
-        setLiveStamp('完了!!', { x: cx + 104, y: cy + 72, palette: el.sfx, size: 30, tilt: -7, tremble: 1.0, zIndex: 20 });
+        setLiveStamp('완료!!', { x: cx + 104, y: cy + 72, palette: el.sfx, size: 30, tilt: -7, tremble: 1.0, zIndex: 20 });
         line.textContent = '03 VERIFIED RELIC — Sealed with amethyst pentagon crest & rotating hairline rune rings. Click pill to re-arm.';
         announce('File transmuted and verified');
       }

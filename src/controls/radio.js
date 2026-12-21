@@ -197,7 +197,7 @@ export class AuraRadio extends AuraElement {
           if (val === 'Volt' || elR.id === 'thunder') {
             fx.bolt(tx - 32, ty - 22, tx + 24, ty + 24, { dur: 220, width: 2.0, midColor: elR.hex.boltMid, outerColor: elR.hex.boltOut, outerColorDark: elR.hex.boltDark });
           }
-          spawnSfx(wrap, 'ドシュッ!', { x: tx + 52, y: ty - 34, palette: elR.sfx, size: 21, tilt: -9, dur: 600 });
+          spawnSfx(wrap, '쐐액!', { x: tx + 52, y: ty - 34, palette: elR.sfx, size: 21, tilt: -9, dur: 600 });
           line.textContent = `${val} locked on with Tactical Reticle + homing ki bolts!`;
           announce(`${val} selected`);
         };

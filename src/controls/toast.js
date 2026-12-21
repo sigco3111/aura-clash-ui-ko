@@ -129,7 +129,7 @@ export class AuraToast extends AuraElement {
         ], { duration: 820, easing: 'cubic-bezier(0.14, 0.9, 0.25, 1)', fill: 'forwards' });
 
         fx.speedLines(0, h * 0.45, w, h * 0.45, { n: 18, spreadY: 56, dur: 640, color: '#38e4ff' });
-        spawnSfx(box, 'カッ!!', { x: w * 0.76, y: h * 0.28, palette: 'cyan', size: 32, tilt: -14, dur: 760 });
+        spawnSfx(box, '번쩍!!', { x: w * 0.76, y: h * 0.28, palette: 'cyan', size: 32, tilt: -14, dur: 760 });
 
         // 2. Toast slams down from above with crackling live WebGL fire border!
         setTimeout(() => {
@@ -202,7 +202,7 @@ export class AuraToast extends AuraElement {
           fx.sparks(px, py, { n: 10, speed: 235, dur: 460, colors: elN.hex.sparks, size: 3.4 });
         }
         fx.glint(sx + tw * 0.52, sy + th * 0.49, { r: 30, dur: 280, color: '#ffffff' });
-        spawnSfx(box, '一刀両断!!', { x: sx + tw * 0.54, y: sy + th + 38, palette: elN.sfx, size: 26, tilt: -11, dur: 740 });
+        spawnSfx(box, '단칼에 싹!!', { x: sx + tw * 0.54, y: sy + th + 38, palette: elN.sfx, size: 26, tilt: -11, dur: 740 });
 
         const dur = 540 + holdMs;
         const splitAt = holdMs > 0 ? 0.18 : 0.20;

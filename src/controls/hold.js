@@ -1,3 +1,4 @@
+import { SFX_FONT } from '../engine/sfx-text.js';
 // <aura-hold>: generated from the Aura Clash showcase, then edited by hand. See hold/README.md.
 import { AuraElement, define } from '../runtime.js';
 
@@ -619,23 +620,23 @@ export class AuraHold extends AuraElement {
           c.restore();
         }
 
-        // 6. Heavy chiseled incandescent "CONFIRMED" seal burned into the crater floor!
+        // 6. Heavy chiseled incandescent confirmation seal burned into the crater floor!
         c.save();
         c.translate(cx, discY + 2);
-        c.font = 'italic 900 21px "Noto Sans CJK JP Black", ui-sans-serif, system-ui, sans-serif';
+        c.font = `italic 900 21px ${SFX_FONT}`;
         c.textAlign = 'center';
         c.textBaseline = 'middle';
         c.shadowColor = dark ? 'rgba(56, 228, 255, 0.95)' : 'rgba(255, 168, 36, 0.88)';
         c.shadowBlur = dark ? 18 : 11;
         c.lineWidth = 4.8;
         c.strokeStyle = '#0d0914';
-        c.strokeText('CONFIRMED', 0, 0);
+        c.strokeText('확인 완료', 0, 0);
         const txtGrad = c.createLinearGradient(0, -10, 0, 10);
         txtGrad.addColorStop(0, '#ffffff');
         txtGrad.addColorStop(0.55, dark ? '#b8f6ff' : '#fff3b8');
         txtGrad.addColorStop(1, dark ? '#48d4ff' : '#ffb838');
         c.fillStyle = txtGrad;
-        c.fillText('CONFIRMED', 0, 0);
+        c.fillText('확인 완료', 0, 0);
         // Chiseled glowing underline rune bar + flanking diamond notches
         c.shadowBlur = 9;
         c.strokeStyle = dark ? '#58ecff' : '#ffbe2e';
@@ -1091,7 +1092,7 @@ export class AuraHold extends AuraElement {
           });
         }
         fxFront.smoke(cx, cy + 72, { n: 10, dur: 980, r: 20, spread: 64, rise: 44, tint: 'cool', delay: 110 });
-        spawnSfx(wrap, '破ァァッ!!', { x: cx, y: cy - 98, palette: 'impact', size: 35, tilt: -9, dur: 1100 });
+        spawnSfx(wrap, '파아앗!!', { x: cx, y: cy - 98, palette: 'impact', size: 35, tilt: -9, dur: 1100 });
 
         btn.classList.add('done');
         enEl.textContent = 'HOLD TO CONFIRM';
@@ -1137,7 +1138,7 @@ export class AuraHold extends AuraElement {
         const [cx, cy] = getCenter();
         if (!quiet) {
           sound.sealAwake();
-          spawnSfx(wrap, 'ゴッ!', { x: cx + 98, y: cy - 66, palette: 'solar', size: 25, tilt: -10, dur: 1050 });
+          spawnSfx(wrap, '쿵!', { x: cx + 98, y: cy - 66, palette: 'solar', size: 25, tilt: -10, dur: 1050 });
         }
         line.textContent = '01 AWAKENING — Golden arcane seal & flames ignited… keep holding!';
       }
@@ -1220,13 +1221,13 @@ export class AuraHold extends AuraElement {
               btn.classList.add('imploding');
               sound.sealImplode();
               shake(wrap, 6, 220);
-              setLiveStamp('ゴゴゴゴ!!', { x: cx, y: cy - 96, palette: 'arcane', size: 28, tilt: -8, tremble: 2.3 });
+              setLiveStamp('쿠구구궁!!', { x: cx, y: cy - 96, palette: 'arcane', size: 28, tilt: -8, tremble: 2.3 });
               line.textContent = '02 GRAVITY IMPLOSION — Local floor fracturing, debris pulling inward!';
             }
 
             if (prog >= 0.68 && !crackedPopDone) {
               crackedPopDone = true;
-              spawnSfx(wrap, 'メキメキッ!', { x: cx - 126, y: cy + 44, palette: 'solar', size: 22, tilt: 9, dur: 720 });
+              spawnSfx(wrap, '쩌저적!', { x: cx - 126, y: cy + 44, palette: 'solar', size: 22, tilt: 9, dur: 720 });
             }
 
             // Escalating intense pill vibration
@@ -1296,7 +1297,7 @@ export class AuraHold extends AuraElement {
           if (p >= 0.38) {
             setStageHud(2);
             btn.classList.add('imploding');
-            setLiveStamp('ゴゴゴゴ!!', { x: cx, y: cy - 96, palette: 'arcane', size: 28, tilt: -8, tremble: 2.3 });
+            setLiveStamp('쿠구구궁!!', { x: cx, y: cy - 96, palette: 'arcane', size: 28, tilt: -8, tremble: 2.3 });
           } else {
             setStageHud(1);
             setLiveStamp(null);

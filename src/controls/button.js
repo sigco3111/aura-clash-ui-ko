@@ -119,7 +119,7 @@ export class AuraButton extends AuraElement {
               { dur: 240, width: 2.4, jag: 0.26, midColor: el.hex.boltMid, outerColor: el.hex.boltOut, outerColorDark: el.hex.boltDark }
             );
           }
-          spawnSfx(stage, 'ドゴォン!', { x: cx + 26, y: cy - 66, palette: el.sfx, size: 30, tilt: -12, dur: 760 });
+          spawnSfx(stage, '쿠쾅!', { x: cx + 26, y: cy - 66, palette: el.sfx, size: 30, tilt: -12, dur: 760 });
           setTimeout(() => btn.classList.remove('rebound'), 160);
         }, 45);
 
