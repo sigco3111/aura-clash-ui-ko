@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash Radio group</title>
-<meta name="description" content="Three options, Flame, Volt and Gale. Picking one fires twin homing ki bolts that spiral into its dot and burst into a hit-spark dome in that element's colour.">
+<title>오라 클래시 UI · 라디오 그룹</title>
+<meta name="description" content="화염, 번개, 질풍 중 하나를 선택하면 두 발의 유도탄이 선택점에 꽂히고 해당 속성의 불꽃이 터집니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="radio.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>Radio group</h1>
-  <p class="sub">Three options, Flame, Volt and Gale. Picking one fires twin homing ki bolts that spiral into its dot and burst into a hit-spark dome in that element's colour. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/radio">Docs</a></p>
+  <h1>라디오 그룹</h1>
+  <p class="sub">화염, 번개, 질풍 중 하나를 선택하면 두 발의 유도탄이 선택점에 꽂히고 해당 속성의 불꽃이 터집니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/radio">원작 문서(영문)</a></p>
   <div class="stage"><aura-radio value="Volt" demo status></aura-radio></div>
-  <p class="hint">Pick each one in turn.</p>
+  <p class="hint">세 속성을 하나씩 골라 보세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in radio.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-radio');
   const el = document.querySelector('aura-radio'), said = document.querySelector('.said');
-  for (const t of ["change"]) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of ["change"]) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
