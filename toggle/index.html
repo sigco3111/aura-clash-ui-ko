@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash Toggle</title>
-<meta name="description" content="A switch that flash-steps. Turning it on leaves five afterimages and speed blades behind the knob, then a sonic boom, then it locks into overdrive with a ring orbiting it. Turning it off snuffs it out in smoke.">
+<title>오라 클래시 UI · 토글</title>
+<meta name="description" content="켤 때는 다섯 잔상과 충격파 뒤 오버드라이브 링이 나타납니다. 끌 때는 연기와 함께 사라집니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="toggle.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>Toggle</h1>
-  <p class="sub">A switch that flash-steps. Turning it on leaves five afterimages and speed blades behind the knob, then a sonic boom, then it locks into overdrive with a ring orbiting it. Turning it off snuffs it out in smoke. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/toggle">Docs</a></p>
-  <div class="stage"><aura-toggle label="Turbo" demo status></aura-toggle></div>
-  <p class="hint">Flip it on, wait for the boom, flip it off.</p>
+  <h1>토글</h1>
+  <p class="sub">켤 때는 다섯 잔상과 충격파 뒤 오버드라이브 링이 나타납니다. 끌 때는 연기와 함께 사라집니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/toggle">원작 문서(영문)</a></p>
+  <div class="stage"><aura-toggle label="터보" demo status></aura-toggle></div>
+  <p class="hint">켠 뒤 충격파를 보고 다시 꺼 보세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in toggle.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-toggle');
   const el = document.querySelector('aura-toggle'), said = document.querySelector('.said');
-  for (const t of ["change"]) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of ["change"]) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
