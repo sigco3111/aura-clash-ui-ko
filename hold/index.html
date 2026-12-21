@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash Hold to confirm</title>
-<meta name="description" content="A button you hold to confirm something you cannot undo. A violet vortex and a rune seal draw themselves as you hold, gravity implodes toward the middle, and at 100% it detonates into a crater with DONE / 完了!. Let go early and it drains away.">
+<title>오라 클래시 UI · 길게 눌러 확인</title>
+<meta name="description" content="누르고 있으면 보라색 소용돌이와 룬 봉인이 생깁니다. 100%에 도달하면 분화구와 확인 도장이 나타납니다. 일찍 놓으면 초기 상태로 돌아갑니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="hold.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>Hold to confirm</h1>
-  <p class="sub">A button you hold to confirm something you cannot undo. A violet vortex and a rune seal draw themselves as you hold, gravity implodes toward the middle, and at 100% it detonates into a crater with DONE / 完了!. Let go early and it drains away. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/hold">Docs</a></p>
-  <div class="stage"><aura-hold label="Hold to delete" demo status></aura-hold></div>
-  <p class="hint">Press and hold for about three seconds.</p>
+  <h1>길게 눌러 확인</h1>
+  <p class="sub">누르고 있으면 보라색 소용돌이와 룬 봉인이 생깁니다. 100%에 도달하면 분화구와 확인 도장이 나타납니다. 일찍 놓으면 초기 상태로 돌아갑니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/hold">원작 문서(영문)</a></p>
+  <div class="stage"><aura-hold label="길게 눌러 삭제" demo status></aura-hold></div>
+  <p class="hint">약 3초 동안 길게 누르세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in hold.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-hold');
   const el = document.querySelector('aura-hold'), said = document.querySelector('.said');
-  for (const t of ["aura-confirm"]) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of ["aura-confirm"]) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
