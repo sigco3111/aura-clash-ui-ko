@@ -1,6 +1,6 @@
 import examples from './examples.js';
 
-const site = 'https://aura-clash-ui.vercel.app';
+const site = new URL('../', import.meta.url);
 const repo = 'finktheartist/aura-clash-ui';
 
 async function componentSource(name) {
@@ -51,10 +51,10 @@ export function addCopyActions(section, name) {
     `Install it with ${install} and load /aura-clash-ui/${file} with a module script tag.`,
     `Use this markup: ${html}`,
     `Wire it to my app using the properties and events documented at https://github.com/${repo}/blob/main/${name}/README.md.`,
-    `The standalone JavaScript is at ${site}/${file}. Show me where you added the element and how to try it.`,
+    `The standalone JavaScript is at ${site}${file}. Show me where you added the element and how to try it.`,
   ].join('\n');
   const actions = [
-    ['HTML', () => `<script type="module" src="${site}/${file}"></script>\n${html}`],
+    ['HTML', () => `<script type="module" src="${site}${file}"></script>\n${html}`],
     ['JavaScript', () => componentSource(name)],
     ['install command', () => install],
     ['agent prompt', () => prompt],
