@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash Tabs</title>
-<meta name="description" content="Three tabs where switching throws a curved energy slash from the old tab to the new one, and the tab you land on burns with a stance-coloured aura: flame, volt or void.">
+<title>오라 클래시 UI · 탭</title>
+<meta name="description" content="탭을 바꿀 때마다 기존 탭에서 새 탭으로 초승달 베기가 날아갑니다. 새 탭에는 화염, 번개, 공허 중 한 속성이 깃듭니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="tabs.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>Tabs</h1>
-  <p class="sub">Three tabs where switching throws a curved energy slash from the old tab to the new one, and the tab you land on burns with a stance-coloured aura: flame, volt or void. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/tabs">Docs</a></p>
-  <div class="stage"><aura-tabs tabs="Overview|Specs|Reviews" panels="First panel text|Second|Third" demo status></aura-tabs></div>
-  <p class="hint">Click Form 3, then use the arrow keys.</p>
+  <h1>탭</h1>
+  <p class="sub">탭을 바꿀 때마다 기존 탭에서 새 탭으로 초승달 베기가 날아갑니다. 새 탭에는 화염, 번개, 공허 중 한 속성이 깃듭니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/tabs">원작 문서(영문)</a></p>
+  <div class="stage"><aura-tabs tabs="개요|사양|평가" panels="첫 번째 패널|두 번째 패널|세 번째 패널" demo status></aura-tabs></div>
+  <p class="hint">세 번째 탭을 선택하고 방향키로 옮겨 보세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in tabs.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-tabs');
   const el = document.querySelector('aura-tabs'), said = document.querySelector('.said');
-  for (const t of ["change"]) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of ["change"]) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
