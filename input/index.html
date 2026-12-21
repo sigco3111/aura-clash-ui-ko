@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash Text input</title>
-<meta name="description" content="A text field that charges up while you type. Focus lights a golden ki aura and lifts pebbles around it, every key throws sparks from the caret and counts a combo, and Enter lands a finisher.">
+<title>오라 클래시 UI · 텍스트 입력</title>
+<meta name="description" content="입력창을 선택하면 황금빛 기운과 파편이 떠오릅니다. 키를 누를 때마다 불꽃이 튀고 Enter를 누르면 연속기를 마무리합니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="input.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>Text input</h1>
-  <p class="sub">A text field that charges up while you type. Focus lights a golden ki aura and lifts pebbles around it, every key throws sparks from the caret and counts a combo, and Enter lands a finisher. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/input">Docs</a></p>
-  <div class="stage"><aura-input placeholder="Type a command" label="Command" demo status></aura-input></div>
-  <p class="hint">Click in, type a word, press Enter.</p>
+  <h1>텍스트 입력</h1>
+  <p class="sub">입력창을 선택하면 황금빛 기운과 파편이 떠오릅니다. 키를 누를 때마다 불꽃이 튀고 Enter를 누르면 연속기를 마무리합니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/input">원작 문서(영문)</a></p>
+  <div class="stage"><aura-input placeholder="명령을 입력하세요" label="명령" demo status></aura-input></div>
+  <p class="hint">입력창을 눌러 단어를 쓰고 Enter를 누르세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in input.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-input');
   const el = document.querySelector('aura-input'), said = document.querySelector('.said');
-  for (const t of ["aura-submit"]) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of ["aura-submit"]) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
