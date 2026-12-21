@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aura Clash Slider</title>
-<meta name="description" content="A range slider drawn as two energy beams pushing against each other. At 50 they deadlock; drag either way and one side overpowers the other until, at 0 or 100, the losing beam breaks.">
+<title>오라 클래시 UI · 슬라이더</title>
+<meta name="description" content="두 광선은 50%에서 대치합니다. 어느 쪽으로든 끌면 한 광선이 우세해지고 0% 또는 100%에서 상대 광선을 부숩니다.">
 <style>
   :root { --page: #f6f1e7; --text: #17121f; --mute: #686074; }
   :root[data-aura-theme="dark"] { --page: #0b0d17; --text: #eef1ff; --mute: #9aa3c4; }
@@ -28,20 +28,24 @@
   if (q.get('embed') === '1') h.classList.add('embed');
 </script>
 <script type="module" src="slider.js"></script>
+<style>@font-face{font-family:"Lab Hangul UI";font-weight:400 900;font-display:swap;src:url("../gallery/lab-hangul.woff2") format("woff2")}html[lang=ko] body{font-family:"Lab Hangul UI",system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}</style>
 </head>
 <body>
 <main>
-  <h1>Slider</h1>
-  <p class="sub">A range slider drawn as two energy beams pushing against each other. At 50 they deadlock; drag either way and one side overpowers the other until, at 0 or 100, the losing beam breaks. <a href="../gallery/">All twelve</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/slider">Docs</a></p>
-  <div class="stage"><aura-slider value="50" label="Balance" demo status></aura-slider></div>
-  <p class="hint">Drag it all the way to one end.</p>
+  <h1>슬라이더</h1>
+  <p class="sub">두 광선은 50%에서 대치합니다. 어느 쪽으로든 끌면 한 광선이 우세해지고 0% 또는 100%에서 상대 광선을 부숩니다. <a href="../gallery/">전체 갤러리</a> · <a href="https://github.com/finktheartist/aura-clash-ui/tree/main/slider">원작 문서(영문)</a></p>
+  <div class="stage"><aura-slider value="50" label="힘의 균형" demo status></aura-slider></div>
+  <p class="hint">슬라이더를 양 끝으로 움직여 보세요.</p>
   <p class="said" aria-live="polite"></p>
 </main>
 <script type="module">
   // This page's own wiring. The control is all in slider.js.
+  import { localizeGallery } from '../gallery/ko.js';
   await customElements.whenDefined('aura-slider');
   const el = document.querySelector('aura-slider'), said = document.querySelector('.said');
-  for (const t of ["change"]) el.addEventListener(t, (e) => { said.textContent = t + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
+  localizeGallery(document.body);
+  const events={click:'클릭',change:'변경','aura-copy':'복사','aura-submit':'입력 제출','aura-confirm':'확인','aura-files':'파일 선택','aura-dismiss':'알림 닫기'};
+  for (const t of ["change"]) el.addEventListener(t, (e) => { said.textContent = (events[t] ?? t) + (e.detail !== undefined && e.detail !== null ? ': ' + JSON.stringify(e.detail instanceof FileList ? [...e.detail].map((f) => f.name) : e.detail) : ''); });
 </script>
 </body>
 </html>
